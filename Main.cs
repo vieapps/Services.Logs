@@ -183,6 +183,9 @@ namespace net.vieapps.Services.Logs
 			using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, this.CancellationToken);
 			try
 			{
+				if (!requestInfo.IsAuthenticated())
+					throw new UnauthorizedAccessException();
+
 				switch (requestInfo.ObjectName.ToLower())
 				{
 					case "service":
