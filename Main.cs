@@ -588,7 +588,7 @@ namespace net.vieapps.Services.Logs
 				try
 				{
 					var stopwatch = Stopwatch.StartNew();
-					var data = input.Where(log => log != null && !string.IsNullOrWhiteSpace(log.CorrelationID)).ToList();
+					var data = input.Where(log => log != null && !string.IsNullOrWhiteSpace(log.CorrelationID) && !string.IsNullOrWhiteSpace(log.Logs)).ToList();
 					if (this.IsDebug)
 						this.Logger.LogInformation($"Start flush {data.Count:###,###,##0} log items into database");
 					await ServiceLog.CreateManyAsync(data, cancellationToken).ConfigureAwait(false);
